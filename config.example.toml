@@ -1,0 +1,38 @@
+# Copy this file to config.toml and adjust.
+
+[device]
+# Leave empty if only one phone is connected. Otherwise use the id from `adb devices`
+# (or "192.168.1.50:5555" for wireless ADB).
+serial = ""
+package = "jp.pokemon.pokemonsleep"
+
+[templates]
+folder = "templates"   # where the button images (<name>.png) live
+threshold = 0.85       # 0..1, lower = more lenient matching
+
+[schedule]
+# Used by `python -m sleepbot run`. 24h clock, phone/computer local time.
+bedtime = "23:00"      # opens the app and starts sleep tracking
+wake = "07:30"         # stops tracking, then catches the Pokémon that showed up
+
+# Each flow is a loop: take a screenshot, stop if any `done` image is on screen,
+# otherwise tap the first `tap` image found (list order = priority).
+# Tap images you never capture are simply skipped, so you can start small.
+
+[flows.sleep]
+launch_app = true
+tap  = ["close", "sleep_button", "start_sleep", "ok"]
+done = ["sleeping_screen"]
+
+[flows.wake]
+tap  = ["wake_button", "ok"]
+done = ["research_start", "home"]
+max_steps = 10
+
+[flows.catch]
+launch_app = true
+# Put "skip" type buttons before "next" so cut-scenes are skipped quickly.
+tap  = ["skip", "give_biscuits", "biscuit_confirm", "catch_ok", "ok", "next", "close", "tap_to_continue"]
+done = ["home"]
+max_steps = 120
+delay = 2.0

@@ -1,0 +1,19 @@
+[project]
+name = "sleepbot"
+version = "0.1.0"
+description = "Automates catching Pokémon and starting sleep tracking in Pokémon Sleep via ADB"
+requires-python = ">=3.11"
+dependencies = ["numpy", "opencv-python-headless"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+sleepbot = "sleepbot.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sleepbot"]
